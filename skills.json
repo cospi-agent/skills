@@ -63,7 +63,7 @@
       "version": "1.0.0",
       "description": "把本周工单与台账整理成周报",
       "path": "skills/weekly-report",
-      "sha256": "5c6ba04b328aba85fc61886e80263b4c86dad99ec8fc860c917cd33c1cc6734e",
+      "sha256": "65aeb97ff9d322120f82ef562f8117fbbfa1216839c90a04e70ece36b3ea171f",
       "author": "cospi",
       "tags": [
         "writing",

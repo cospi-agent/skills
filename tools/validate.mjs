@@ -14,22 +14,24 @@ const SENSITIVE = /(^|\/)(\.env$|.*\.(secret|pem)$|cospi\.db.*)/;
 const INLINE_SECRET = /("(?:key|token|secret|apiKey|app_secret|webhook_secret)"\s*:\s*"(?!env:)[^"]{4,}")/;
 const SECRET_TEXT = /\bgh[pousr]_[A-Za-z0-9]{20,}|\bsk-[A-Za-z0-9_-]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY-----/;
 
+// 与 cospi skillstore.dirHash 同口径:相对路径默认字节序排序后 hash。
 const dirHash = (dir) => {
-  const h = createHash("sha256");
+  const rels = [];
   const walk = (rel) => {
-    for (const e of readdirSync(join(dir, rel), { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    for (const e of readdirSync(join(dir, rel), { withFileTypes: true })) {
       const r = rel ? `${rel}/${e.name}` : e.name;
-      if (e.isDirectory()) {
-        walk(r);
-        continue;
-      }
-      h.update(r);
-      h.update("\0");
-      h.update(readFileSync(join(dir, r)));
-      h.update("\0");
+      if (e.isDirectory()) walk(r);
+      else if (e.isFile()) rels.push(r);
     }
   };
   walk("");
+  const h = createHash("sha256");
+  for (const rel of rels.sort()) {
+    h.update(rel);
+    h.update("\0");
+    h.update(readFileSync(join(dir, rel)));
+    h.update("\0");
+  }
   return h.digest("hex");
 };
 
