@@ -1,0 +1,74 @@
+{
+  "name": "cospi skills",
+  "updated": "2026-12-16",
+  "skills": [
+    {
+      "name": "code-review",
+      "version": "1.0.0",
+      "description": "代码评审清单",
+      "path": "skills/code-review",
+      "sha256": "00637527156194e38d38c7ca5e3e22ec8e0a4fcdfe95abd57968b82ef2b42bcf",
+      "author": "cospi",
+      "tags": [
+        "engineering"
+      ]
+    },
+    {
+      "name": "doc-writing",
+      "version": "1.0.0",
+      "description": "文档写作:一屏一结论、示例可跑",
+      "path": "skills/doc-writing",
+      "sha256": "48f099287d5dab81a27781e0f31b6e922d141be7e876fe0bf1d1037d40eb70a9",
+      "author": "cospi",
+      "tags": [
+        "writing"
+      ]
+    },
+    {
+      "name": "magpie-mcp",
+      "version": "1.0.0",
+      "description": "用 magpie 接 MCP 的引导",
+      "path": "skills/magpie-mcp",
+      "sha256": "c00ff8020b6a0fbec8b33f070cc05ebca9ad8b18b592f998c8f426fad3bdbd40",
+      "author": "cospi",
+      "tags": [
+        "mcp",
+        "guide"
+      ]
+    },
+    {
+      "name": "meeting-notes",
+      "version": "1.0.0",
+      "description": "会议纪要:决议/待办/风险三段式",
+      "path": "skills/meeting-notes",
+      "sha256": "58bdc7d192c592d48f742044b8d8f3a50372db952c8af494f48d19bf74ac3710",
+      "author": "cospi",
+      "tags": [
+        "writing"
+      ]
+    },
+    {
+      "name": "project-retro",
+      "version": "1.0.0",
+      "description": "项目复盘:时间线→根因→改进项",
+      "path": "skills/project-retro",
+      "sha256": "674a2eee09a93d391663b1a6641a16b744a85652e81a68c595c8387ebe6f8c40",
+      "author": "cospi",
+      "tags": [
+        "process"
+      ]
+    },
+    {
+      "name": "weekly-report",
+      "version": "1.0.0",
+      "description": "把本周工单与台账整理成周报",
+      "path": "skills/weekly-report",
+      "sha256": "5c6ba04b328aba85fc61886e80263b4c86dad99ec8fc860c917cd33c1cc6734e",
+      "author": "cospi",
+      "tags": [
+        "writing",
+        "summary"
+      ]
+    }
+  ]
+}
