@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-const root = resolve(import.meta.dirname);
+const root = resolve(import.meta.dirname, "..");
 let fails = 0;
 const bad = (m) => {
   console.log(`FAIL ${m}`);
