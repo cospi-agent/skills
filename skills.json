@@ -3,6 +3,30 @@
   "updated": "2026-12-16",
   "skills": [
     {
+      "name": "adr-writing",
+      "version": "1.0.0",
+      "description": "ADR 模板:背景/选项/决策/影响/回滚 + 写入 cospi wiki 留痕",
+      "path": "skills/adr-writing",
+      "sha256": "5ffcf1d705e5aee05c293ab2fe6c56a3298841c43240598df75a7ba522b1aa18",
+      "author": "cospi",
+      "tags": [
+        "writing",
+        "process"
+      ]
+    },
+    {
+      "name": "bug-repro",
+      "version": "1.0.0",
+      "description": "缺陷最小复现:最短复现步骤/失败断言/回归测试建议",
+      "path": "skills/bug-repro",
+      "sha256": "1cd717263e97d4af541d303d97479b5f99f3595231e8b584f97ec1df61f48d2c",
+      "author": "cospi",
+      "tags": [
+        "engineering",
+        "testing"
+      ]
+    },
+    {
       "name": "code-review",
       "version": "1.0.0",
       "description": "代码评审清单",
@@ -14,6 +38,30 @@
       ]
     },
     {
+      "name": "daily-brief",
+      "version": "1.0.0",
+      "description": "晨报与晚间收口:待办+近期工单+归档摘要,零臆造",
+      "path": "skills/daily-brief",
+      "sha256": "4baa5931a8529053f0c86c99f540ccb8d74a1de011f3adf2b18176cbe3993a01",
+      "author": "cospi",
+      "tags": [
+        "personal",
+        "summary"
+      ]
+    },
+    {
+      "name": "dep-upgrade",
+      "version": "1.0.0",
+      "description": "依赖升级:风险评估/变更点/测试策略/分步计划",
+      "path": "skills/dep-upgrade",
+      "sha256": "d110e39129f9b672f8fd9787a5031e26172491f573c96342b9a93fd9ee520d7a",
+      "author": "cospi",
+      "tags": [
+        "engineering",
+        "dependencies"
+      ]
+    },
+    {
       "name": "doc-writing",
       "version": "1.0.0",
       "description": "文档写作:一屏一结论、示例可跑",
@@ -22,6 +70,30 @@
       "author": "cospi",
       "tags": [
         "writing"
+      ]
+    },
+    {
+      "name": "fn-authoring",
+      "version": "1.0.0",
+      "description": "把已验证脚本沉淀为 functions/ 固化函数:最小 allowHosts、超时/制品预算、密钥红线、deploy/invoke 验证",
+      "path": "skills/fn-authoring",
+      "sha256": "e9638664a9c1a255f96f50a064faf8b65ff4500db7cd6a37f1999d12195017dc",
+      "author": "cospi",
+      "tags": [
+        "engineering",
+        "functions"
+      ]
+    },
+    {
+      "name": "incident-triage",
+      "version": "1.0.0",
+      "description": "排障流程:cospi show 时间线/台账 → --triage 排障票 → 根因/影响/止血/永久修复",
+      "path": "skills/incident-triage",
+      "sha256": "ed90f7c664f9dc4bcb919f50bfd5a6a6ba6a117a51fb9e3852f1d8494cf878ca",
+      "author": "cospi",
+      "tags": [
+        "process",
+        "ops"
       ]
     },
     {
@@ -48,6 +120,18 @@
       ]
     },
     {
+      "name": "pr-description",
+      "version": "1.0.0",
+      "description": "按 diff+验收生成 PR/MR 描述:变更摘要/验证命令/风险/回滚,与 git-mr 五段式对齐",
+      "path": "skills/pr-description",
+      "sha256": "f42e0614aab66a2bddad732c677567d2d0929e3ab28bc438fab76e087610b365",
+      "author": "cospi",
+      "tags": [
+        "engineering",
+        "writing"
+      ]
+    },
+    {
       "name": "project-retro",
       "version": "1.0.0",
       "description": "项目复盘:时间线→根因→改进项",
@@ -56,6 +140,54 @@
       "author": "cospi",
       "tags": [
         "process"
+      ]
+    },
+    {
+      "name": "reading-digest",
+      "version": "1.0.0",
+      "description": "长文拆解:要点沉淀成可入笔记/wiki 的摘要卡",
+      "path": "skills/reading-digest",
+      "sha256": "c1cb07724ded9fc297a0d9708ae76ab3b2c0a4f771bd2bd1fbbfbc8cf3543419",
+      "author": "cospi",
+      "tags": [
+        "personal",
+        "knowledge"
+      ]
+    },
+    {
+      "name": "release-checklist",
+      "version": "1.0.0",
+      "description": "发布前清单:类型/测试/密钥扫描/依赖审计/stage-builtin --check/变更日志/回滚方案",
+      "path": "skills/release-checklist",
+      "sha256": "12916db5447a13f6bb7f9068e9c53cb9a0cc74d35a1e2de6002010e682908fe0",
+      "author": "cospi",
+      "tags": [
+        "process",
+        "release"
+      ]
+    },
+    {
+      "name": "spec-interview",
+      "version": "1.0.0",
+      "description": "结构化追问把模糊需求收敛成 DESIGN 规格:背景/方案/验收/非目标",
+      "path": "skills/spec-interview",
+      "sha256": "631c12cc1416605de6deed761e809360587ea59f56f8a3b68cc6e368d751f127",
+      "author": "cospi",
+      "tags": [
+        "personal",
+        "spec"
+      ]
+    },
+    {
+      "name": "sql-review",
+      "version": "1.0.0",
+      "description": "SQL 迁移评审:迁移安全/索引命中/锁表/回滚/幂等清单",
+      "path": "skills/sql-review",
+      "sha256": "8fe4376d516f4cc23325fda3f36d51b1195a540f84a4487cf9559777b0adae19",
+      "author": "cospi",
+      "tags": [
+        "engineering",
+        "database"
       ]
     },
     {
