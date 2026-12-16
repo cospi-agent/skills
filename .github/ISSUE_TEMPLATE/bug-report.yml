@@ -1,0 +1,42 @@
+name: 问题反馈
+description: skill 内容错误、安装/校验问题、文档缺口
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        反馈 skill 内容、安装/哈希校验或文档问题。**安全类问题请用占位符脱敏,勿贴真实密钥/内网地址。**
+  - type: textarea
+    id: what
+    attributes:
+      label: 问题描述
+      description: 期望行为 vs 实际行为
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      description: 跑了什么命令、关键输出(validate/安装报错原文可贴;报错里的哈希前 12 位即可)
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      description: cospi 版本 / Node 版本 / 操作系统
+      placeholder: cospi x.y.z, Node 24, macOS
+  - type: input
+    id: skill
+    attributes:
+      label: 涉及的 skill
+      description: 不涉及 skill 可留空
+      placeholder: weekly-report
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: 脱敏确认
+      options:
+        - label: 本 issue 不含真实密钥/凭据/内网地址/客户信息(必要处已用占位符)
+          required: true

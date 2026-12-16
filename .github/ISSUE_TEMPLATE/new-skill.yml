@@ -1,0 +1,66 @@
+name: 新 Skill 提案
+description: 提议新增一个官方 skill——先对齐场景与边界,再动手实现
+title: "[skill] "
+labels: ["skill-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请读 [CONTRIBUTING.md](https://github.com/cospi-agent/skills/blob/main/CONTRIBUTING.md)(目录规范 / 写作要求 / 安全红线 / 哈希与提交流程 / 审核标准)。本模板用于讨论草案;就绪后按提交流程开 PR。
+  - type: input
+    id: name
+    attributes:
+      label: skill 名
+      description: 目录名 = front matter name = 索引条目名;小写字母/数字/连字符,如 daily-note
+      placeholder: daily-note
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 适用场景
+      description: 什么时候用?什么时候不用?触发它的典型任务长什么样?
+      placeholder: 当天工单/记录有变动、要归拢成一页日报时;一次性问答不适用。
+    validations:
+      required: true
+  - type: textarea
+    id: io
+    attributes:
+      label: 输入与输出
+      description: 输入从哪来(cospi ls/usage、工单、人工口述…),缺了怎么办?输出格式长什么样?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 步骤草案
+      description: 可照做粒度的编号步骤;引用的 cospi 命令须与主仓 packages/cli/src/main.ts usage 行一致
+    validations:
+      required: true
+  - type: textarea
+    id: dedup
+    attributes:
+      label: 与现有 skill 的关系
+      description: 对比过哪些在册 skill(见 README 技能目录)?为什么新开而不是扩写?
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: 安全自检
+      description: 全部确认才能进实现阶段;细则见 CONTRIBUTING.md 安全红线
+      options:
+        - label: 不含 .env*/私钥/*.secret 等敏感文件
+          required: true
+        - label: 零明文密钥:配置只写 env:VAR 引用
+          required: true
+        - label: 无路径穿越、无符号链接、无可执行脚本
+          required: true
+        - label: 示例只用占位地址,无真实内网域名/IP/客户信息
+          required: true
+  - type: checkboxes
+    id: intent
+    attributes:
+      label: 提交意向
+      options:
+        - label: 我愿意实现并提 PR(会走 validate 全绿 + sha256 重算 + README 目录同步)

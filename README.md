@@ -1,33 +1,101 @@
-# cospi 官方技能仓（Skill Store）
+# cospi Official Skill Store
 
-`cospi skill` 的官方市场索引仓（issue#59）：根目录 `skills.json` 是索引，每个 skill 一个 `skills/<name>/` 子目录（**只有 `SKILL.md` 等指示文件，不放脚本**——skill 只落盘、由 Agent 按指示使用，绝不执行）。
+**English** | [简体中文](./README.zh-CN.md)
 
-## 用法
+The official marketplace index for `cospi skill` (issue#59): the root [skills.json](./skills.json) is the index; each skill lives in one `skills/<name>/` subdirectory (**instruction files only — `SKILL.md` and friends, no scripts**: a skill is written to disk and used by the Agent per its instructions, never executed).
 
-```bash
-cospi skill market                       # 浏览目录
-cospi skill inspect weekly-report        # 看 SKILL.md 全文与文件清单(装前审查)
-cospi skill install weekly-report        # 整目录哈希校验后落 skills/ + skills.lock.json
-cospi skill update weekly-report         # 有更新才覆写;用户改过=拒覆盖报冲突
-cospi skill remove weekly-report         # 只删 lock 登记且未被用户改过的文件
-cospi skill source add corp https://…/skills.json   # 自建市场(多源并存)
-cospi create demo --template personal --skills weekly-report   # 创建时装
-```
-
-自定义拉取面：`COSPI_SKILLS_URL=<skills.json URL>`（本地静态服务/镜像）。
-
-## 索引契约
-
-`skills.json`：`skills[]` 条目 `{ name, version, description, path, sha256, author?, tags?, repo?, ref? }`。
-
-- `sha256` = **整目录确定性哈希**（按相对路径排序，`relPath + \0 + fileBytes + \0` 依次 hash），不匹配拒装；
-- `path` 指向仓内目录（`skills/<name>`）；`repo`/`ref` 可选（缺省按索引 URL 反推 GitHub 仓）；
-- 四道安全硬闸（敏感文件/明文密钥/越权穿越/原子落盘）与 cospi 模板面同口径，**绝不含明文凭据**。
-
-## 校验
+## Usage
 
 ```bash
-node tools/validate.mjs   # 索引 ↔ 目录哈希/安全面(零依赖,CI 必跑)
+cospi skill market                       # browse the catalog
+cospi skill inspect weekly-report        # full SKILL.md + file list (pre-install review)
+cospi skill install weekly-report        # whole-dir hash check, then skills/ + skills.lock.json
+cospi skill update weekly-report         # overwrite only when newer; user-edited = conflict, refused
+cospi skill remove weekly-report         # removes only lock-registered, unedited files
+cospi skill source add corp https://…/skills.json   # self-hosted market (multi-source)
+cospi create demo --template personal --skills weekly-report   # install at creation time
 ```
 
-新增 skill 请开 PR：`SKILL.md` 只写指示与自检清单，frontmatter 含 `name`/`description`；合入前重新生成 `skills.json` 的 `sha256` 并保证 `validate.mjs` 绿。
+Custom pull surface: `COSPI_SKILLS_URL=<skills.json URL>` (local static server / mirror).
+
+## Skill Catalog
+
+| Skill | Version | Description |
+| --- | --- | --- |
+| `adr-writing` | 1.0.0 | ADR template: context/options/decision/impact/rollback, logged to cospi wiki |
+| `bug-repro` | 1.0.0 | Minimal bug reproduction: shortest repro steps / failing assertion / regression test suggestion |
+| `code-review` | 1.0.0 | Code review checklist |
+| `daily-brief` | 1.0.0 | Morning brief & evening wrap-up: todos + recent tickets + archive digest, zero fabrication |
+| `dep-upgrade` | 1.0.0 | Dependency upgrade: risk assessment / change list / test strategy / staged plan |
+| `doc-writing` | 1.0.0 | Doc writing: one conclusion per screen, runnable examples |
+| `fn-authoring` | 1.0.0 | Distill verified scripts into functions/: minimal allowHosts, timeout/artifact budget, secret red lines, deploy/invoke verification |
+| `incident-triage` | 1.0.0 | Incident triage: cospi show timeline/ledger → --triage ticket → root cause/impact/stopgap/permanent fix |
+| `magpie-mcp` | 1.0.0 | Guide for wiring MCP through magpie |
+| `meeting-notes` | 1.0.0 | Meeting notes: decisions / action items / risks |
+| `pr-description` | 1.0.0 | Generate PR/MR description from diff + acceptance: summary / verification / risk / rollback |
+| `project-retro` | 1.0.0 | Project retrospective: timeline → root cause → improvements |
+| `reading-digest` | 1.0.0 | Long-form digest: key points into note/wiki-ready summary cards |
+| `release-checklist` | 1.0.0 | Pre-release checklist: type/tests/secret scan/dependency audit/stage-builtin --check/changelog/rollback |
+| `spec-interview` | 1.0.0 | Structured questioning to converge vague requirements into a DESIGN spec: context/plan/acceptance/non-goals |
+| `sql-review` | 1.0.0 | SQL migration review: safety / index hits / locking / rollback / idempotency |
+| `weekly-report` | 1.0.0 | Compile the week's tickets and ledger into a weekly report |
+
+> Source of truth is [skills.json](./skills.json); keep this table in sync when adding or updating a skill ([submission flow](./CONTRIBUTING.md#5-提交流程), step 5).
+
+## Index Contract
+
+`skills.json`: `skills[]` entries `{ name, version, description, path, sha256, author?, tags?, repo?, ref? }`.
+
+- `sha256` = **deterministic whole-directory hash** (sort by relative path, hash `relPath + \0 + fileBytes + \0` in sequence); mismatch = install refused;
+- `path` points into this repo (`skills/<name>`); `repo`/`ref` optional (default: inferred from the index URL's GitHub repo);
+- four hard security gates (sensitive files / plaintext secrets / path traversal / atomic write), same standards as the cospi template surface — **never contains plaintext credentials**.
+
+## Validation
+
+```bash
+node tools/validate.mjs   # index ↔ directory hash & security surface (zero deps, CI required)
+```
+
+To add a skill, open a PR: `SKILL.md` holds instructions and self-check lists only, front matter with `name`/`description`; regenerate the `sha256` in `skills.json` and keep `validate.mjs` green before merge.
+
+## Contributing
+
+**See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full guide** (in Chinese): skill directory layout, `SKILL.md` writing requirements (use case / inputs / steps / output format), security red lines (no `.env*`/private keys/`*.secret`, no inline secrets, no path traversal, no symlinks, no real intranet addresses; credentials only via `env:VAR`), copy-paste commands for the index and whole-directory sha256, the submission flow, and review criteria.
+
+- New skill: open a [New Skill proposal](./.github/ISSUE_TEMPLATE/new-skill.yml) issue first to align scope, or send a PR directly if small and clear;
+- Content errors / install problems: use the [Bug report](./.github/ISSUE_TEMPLATE/bug-report.yml) template;
+- PRs follow the [PR template](./.github/PULL_REQUEST_TEMPLATE.md) checklist; review starts once CI is green.
+
+### Skill submission example
+
+Take `daily-note`, run these four steps from the repo root:
+
+**① Create `skills/daily-note/SKILL.md`** (two front matter fields + the four body elements):
+
+```markdown
+---
+name: daily-note
+description: Compile scattered notes into a structured daily report (facts only, zero fabrication)
+---
+
+# Daily report
+
+**Use case**: when the day's tickets/notes changed and need one report page; not for one-off Q&A.
+**Inputs**: today's `cospi ls` ticket list, `cospi usage` ledger, manually supplied facts (mark gaps as "TBD").
+
+1. Run `cospi ls` for ticket states, `cospi usage` for the day's usage;
+2. Group as "done / in progress / plan for tomorrow"; write only what happened, never invent numbers;
+3. Mark missing data explicitly as "TBD".
+```
+
+**② Compute the whole-directory sha256**: run the generator command from [CONTRIBUTING.md § Index & hash](./CONTRIBUTING.md#4-索引与哈希) with the directory argument set to `skills/daily-note`; put the output into the `skills.json` entry's `sha256`.
+
+**③ Register in `skills.json`**: `{ name, version, description, path, sha256, author, tags }`.
+
+**④ Validate and submit**:
+
+```bash
+node tools/validate.mjs   # must be all green
+```
+
+Sync the skill catalog table above, then open a PR with the [PR template](./.github/PULL_REQUEST_TEMPLATE.md) (full worked example in [CONTRIBUTING.md appendix](./CONTRIBUTING.md#附新建-skill-完整示例)).
