@@ -77,7 +77,7 @@
       "version": "1.0.0",
       "description": "把已验证脚本沉淀为 functions/ 固化函数:最小 allowHosts、超时/制品预算、密钥红线、deploy/invoke 验证",
       "path": "skills/fn-authoring",
-      "sha256": "e9638664a9c1a255f96f50a064faf8b65ff4500db7cd6a37f1999d12195017dc",
+      "sha256": "6a1e891656fcca55a646fd2575e14468a1c0b029dc6fc116858cb31ac6571471",
       "author": "cospi",
       "tags": [
         "engineering",
