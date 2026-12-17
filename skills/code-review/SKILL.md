@@ -1,5 +1,6 @@
 ---
 name: code-review
+category: devtools
 description: 代码评审清单:正确性→边界→安全→可维护,结论按严重度分级
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: daily-brief
+category: productivity
 description: 晨报与晚间收口:待办+近期工单+归档摘要,零臆造
 ---
 

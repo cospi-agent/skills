@@ -44,19 +44,20 @@ Custom pull surface: `COSPI_SKILLS_URL=<skills.json URL>` (local static server /
 
 ## Index Contract
 
-`skills.json`: `skills[]` entries `{ name, version, description, path, sha256, author?, tags?, repo?, ref? }`.
+`skills.json`: `skills[]` entries `{ name, version, description, path, sha256, category, author?, tags?, repo?, ref? }`.
 
 - `sha256` = **deterministic whole-directory hash** (sort by relative path, hash `relPath + \0 + fileBytes + \0` in sequence); mismatch = install refused;
+- `category` = **required**, one of the closed vocabulary `channels/automation/devtools/knowledge/runners/productivity` (issue#97); out-of-vocabulary or missing = install refused; the vocabulary's single source of truth is `packages/core/src/categories.ts` in the [cospi repo](https://github.com/cospi-agent/cospi) (`CATEGORY_IDS`), with `categories.json` here as its mirror — `tools/validate.mjs` reconciles them, drift = fail; changing the vocabulary is a metadata change that goes through the validation gates;
 - `path` points into this repo (`skills/<name>`); `repo`/`ref` optional (default: inferred from the index URL's GitHub repo);
 - four hard security gates (sensitive files / plaintext secrets / path traversal / atomic write), same standards as the cospi template surface — **never contains plaintext credentials**.
 
 ## Validation
 
 ```bash
-node tools/validate.mjs   # index ↔ directory hash & security surface (zero deps, CI required)
+node tools/validate.mjs   # index ↔ directory hash & security surface & category gate (zero deps, CI required)
 ```
 
-To add a skill, open a PR: `SKILL.md` holds instructions and self-check lists only, front matter with `name`/`description`; regenerate the `sha256` in `skills.json` and keep `validate.mjs` green before merge.
+To add a skill, open a PR: `SKILL.md` holds instructions and self-check lists only, front matter with `name`/`description`/`category` (`category` must match the `skills.json` entry and be in the closed vocabulary); regenerate the `sha256` in `skills.json` and keep `validate.mjs` green before merge.
 
 ## Contributing
 
@@ -70,11 +71,12 @@ To add a skill, open a PR: `SKILL.md` holds instructions and self-check lists on
 
 Take `daily-note`, run these four steps from the repo root:
 
-**① Create `skills/daily-note/SKILL.md`** (two front matter fields + the four body elements):
+**① Create `skills/daily-note/SKILL.md`** (three front matter fields + the four body elements):
 
 ```markdown
 ---
 name: daily-note
+category: productivity
 description: Compile scattered notes into a structured daily report (facts only, zero fabrication)
 ---
 
@@ -90,7 +92,7 @@ description: Compile scattered notes into a structured daily report (facts only,
 
 **② Compute the whole-directory sha256**: run the generator command from [CONTRIBUTING.md § Index & hash](./CONTRIBUTING.md#4-索引与哈希) with the directory argument set to `skills/daily-note`; put the output into the `skills.json` entry's `sha256`.
 
-**③ Register in `skills.json`**: `{ name, version, description, path, sha256, author, tags }`.
+**③ Register in `skills.json`**: `{ name, version, description, path, sha256, category, author, tags }`.
 
 **④ Validate and submit**:
 

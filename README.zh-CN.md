@@ -44,19 +44,20 @@ cospi create demo --template personal --skills weekly-report   # 创建时装
 
 ## 索引契约
 
-`skills.json`:`skills[]` 条目 `{ name, version, description, path, sha256, author?, tags?, repo?, ref? }`。
+`skills.json`:`skills[]` 条目 `{ name, version, description, path, sha256, category, author?, tags?, repo?, ref? }`。
 
 - `sha256` = **整目录确定性哈希**(按相对路径排序,`relPath + \0 + fileBytes + \0` 依次 hash),不匹配拒装;
+- `category` = **必填**,取封闭词表 `channels/automation/devtools/knowledge/runners/productivity`(issue#97);缺或词表外=拒装。词表单一真源 = [cospi 仓](https://github.com/cospi-agent/cospi) `packages/core/src/categories.ts` 的 `CATEGORY_IDS`,本仓 `categories.json` 是镜像——`tools/validate.mjs` 对账,漂移即拒;改词表=元数据变更,走校验门;
 - `path` 指向仓内目录(`skills/<name>`);`repo`/`ref` 可选(缺省按索引 URL 反推 GitHub 仓);
 - 四道安全硬闸(敏感文件/明文密钥/越权穿越/原子落盘)与 cospi 模板面同口径,**绝不含明文凭据**。
 
 ## 校验
 
 ```bash
-node tools/validate.mjs   # 索引 ↔ 目录哈希/安全面(零依赖,CI 必跑)
+node tools/validate.mjs   # 索引 ↔ 目录哈希/安全面/分类校验门(零依赖,CI 必跑)
 ```
 
-新增 skill 请开 PR:`SKILL.md` 只写指示与自检清单,frontmatter 含 `name`/`description`;合入前重新生成 `skills.json` 的 `sha256` 并保证 `validate.mjs` 绿。
+新增 skill 请开 PR:`SKILL.md` 只写指示与自检清单,frontmatter 含 `name`/`description`/`category`(`category` 须在词表内且与 `skills.json` 条目一致);合入前重新生成 `skills.json` 的 `sha256` 并保证 `validate.mjs` 绿。
 
 ## 如何贡献
 
@@ -70,11 +71,12 @@ node tools/validate.mjs   # 索引 ↔ 目录哈希/安全面(零依赖,CI 必�
 
 以 `daily-note` 为例,在仓根走四步:
 
-**① 新建 `skills/daily-note/SKILL.md`**(front matter 两字段 + 正文四要素):
+**① 新建 `skills/daily-note/SKILL.md`**(front matter 三字段 + 正文四要素):
 
 ```markdown
 ---
 name: daily-note
+category: productivity
 description: 把零散记录整理成结构化日报(事实优先,零臆造)
 ---
 
@@ -92,7 +94,7 @@ description: 把零散记录整理成结构化日报(事实优先,零臆造)
 
 **② 生成整目录 sha256**:在仓根运行 [CONTRIBUTING.md 索引与哈希](./CONTRIBUTING.md#4-索引与哈希) 的生成命令(目录参数换成 `skills/daily-note`),输出填进 `skills.json` 条目的 `sha256`。
 
-**③ 登记 `skills.json`**:`{ name, version, description, path, sha256, author, tags }`。
+**③ 登记 `skills.json`**:`{ name, version, description, path, sha256, category, author, tags }`。
 
 **④ 校验并提交**:
 

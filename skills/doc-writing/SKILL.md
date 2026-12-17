@@ -1,5 +1,6 @@
 ---
 name: doc-writing
+category: knowledge
 description: 文档写作:读者视角、一屏一结论、示例可跑、术语对齐概念宪法
 ---
 

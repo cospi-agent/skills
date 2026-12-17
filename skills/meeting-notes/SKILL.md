@@ -1,5 +1,6 @@
 ---
 name: meeting-notes
+category: productivity
 description: 会议纪要:决议/待办/风险三段式,待办落 cospi 工单
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: sql-review
+category: devtools
 description: SQL 迁移评审:迁移安全/索引命中/锁表/回滚/幂等清单
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: reading-digest
+category: knowledge
 description: 长文拆解:要点沉淀成可入笔记/wiki 的摘要卡
 ---
 

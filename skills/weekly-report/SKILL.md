@@ -1,5 +1,6 @@
 ---
 name: weekly-report
+category: productivity
 description: 把本周工单与台账整理成周报(数据来自 cospi ls/usage,零臆造)
 ---
 

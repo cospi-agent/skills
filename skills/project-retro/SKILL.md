@@ -1,5 +1,6 @@
 ---
 name: project-retro
+category: productivity
 description: 项目复盘:事实时间线→根因→改进项(落到具体 owner/期限)
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: incident-triage
+category: devtools
 description: 排障流程:cospi show 时间线/台账 → --triage 排障票 → 根因/影响/止血/永久修复
 ---
 

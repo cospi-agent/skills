@@ -1,5 +1,6 @@
 ---
 name: fn-authoring
+category: devtools
 description: 把已验证脚本沉淀为 functions/ 固化函数:最小 allowHosts、超时/制品预算、密钥红线、deploy/invoke 验证
 ---
 

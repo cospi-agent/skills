@@ -33,13 +33,15 @@ front matter 与写作风格照 [现有 skill](./skills/) 对齐,统一样式:
 ```markdown
 ---
 name: weekly-report            # = 目录名 = skills.json 条目名,三者必须一致
+category: productivity         # 封闭词表 channels/automation/devtools/knowledge/runners/productivity 之一
 description: 把本周工单与台账整理成周报(一句话说清做什么、产出什么)
 ---
 ```
 
 以 `tools/validate.mjs` 实际校验为准的口径:
 
-- `name` 的形态约束由**索引条目**校验(`^[a-z0-9][a-z0-9._-]{0,63}$`);front matter 本身不被脚本解析,但 `name` 必须与目录名、`skills.json` 条目名三者一致,`description` 保持单行——这两条由审核把关,不一致即拒。
+- `name` 的形态约束由**索引条目**校验(`^[a-z0-9][a-z0-9._-]{0,63}$`);`name` 必须与目录名、`skills.json` 条目名三者一致,`description` 保持单行——这两条由审核把关,不一致即拒。
+- `category` **必填且被机器校验**(front matter 与索引条目两处都要、须一致、须在封闭词表内,缺/词表外/不一致=FAIL 拒合入);front matter 其余键不被脚本解析。词表单一真源 = cospi 仓 `packages/core/src/categories.ts` 的 `CATEGORY_IDS`(本仓 `categories.json` 是镜像,`validate.mjs` 对账,漂移即拒);改词表=元数据变更,走校验门。
 - `description` 写清场景与产出,不写营销话术;它是安装器市场列表与装前审查的第一印象。
 
 正文四要素,缺一不可:
@@ -73,7 +75,7 @@ description: 把本周工单与台账整理成周报(一句话说清做什么、
 - **无符号链接**:目录里只收普通文件;符号链接不入哈希、安装前后不一致,一律不收。
 - **无真实内网地址**:示例一律占位(`https://example.com`、`*.example` 域、192.0.2.x 等文档示例网段),不写真实内网域名/IP/URL、真实客户或员工信息。
 
-机器兜底(`tools/validate.mjs` 实拦面):敏感文件名(`.env`/`*.secret`/`*.pem`/`cospi.db*`)、密钥特征文本、JSON 内联密钥字段(非 `env:` 前缀)、整目录哈希不匹配;安装闸另有路径穿越与更宽敏感名单。**符号链接、真实内网地址、脚本这几条机器不兜底,由审核把关——别赌漏网。**
+机器兜底(`tools/validate.mjs` 实拦面):敏感文件名(`.env`/`*.secret`/`*.pem`/`cospi.db*`)、密钥特征文本、JSON 内联密钥字段(非 `env:` 前缀)、整目录哈希不匹配、`category` 缺失/词表外/frontmatter 与索引不一致;安装闸另有路径穿越、更宽敏感名单与 category 必填硬闸(缺/词表外拒装)。**符号链接、真实内网地址、脚本这几条机器不兜底,由审核把关——别赌漏网。**
 
 ## 4. 索引与哈希
 
@@ -86,13 +88,15 @@ description: 把本周工单与台账整理成周报(一句话说清做什么、
   "description": "把零散记录整理成结构化日报",
   "path": "skills/daily-note",
   "sha256": "<整目录哈希,按下方命令生成>",
+  "category": "productivity",
   "author": "your-name",
   "tags": ["writing"]
 }
 ```
 
-- 必填 `name`/`version`/`path`/`sha256`;`description`/`author`/`tags` 建议填;`repo`/`ref` 仅跨仓 skill 用(缺省=本索引仓)。
+- 必填 `name`/`version`/`path`/`sha256`/`category`;`description`/`author`/`tags` 建议填;`repo`/`ref` 仅跨仓 skill 用(缺省=本索引仓)。
 - `path` 必须以 `skills/` 开头。
+- `category` 取封闭词表 `channels/automation/devtools/knowledge/runners/productivity`,且须与 SKILL.md frontmatter 一致(单一真源对账见上)。
 
 **sha256 = 整目录确定性哈希**,与主仓 `skillstore.dirHash` 同口径:
 
@@ -133,7 +137,7 @@ skill 内容有任何改动(包括改一个字)都必须重算哈希并更新索
 
 1. **先议后做,或直接 PR**:新 skill 先开 [新 Skill 提案](./.github/ISSUE_TEMPLATE/new-skill.yml) issue 贴场景/输入/输出草案;小而明确的修正可直接 PR。
 2. 建 `skills/<name>/SKILL.md`(+可选静态资源),过一遍[安全红线](#3-安全红线)。
-3. 用[上方命令](#4-索引与哈希)生成 sha256,在 [skills.json](./skills.json) 登记条目(`name`/`version`/`description`/`path`/`sha256`/`author`/`tags`)。
+3. 用[上方命令](#4-索引与哈希)生成 sha256,在 [skills.json](./skills.json) 登记条目(`name`/`version`/`description`/`path`/`sha256`/`category`/`author`/`tags`)。
 4. 本地跑 `node tools/validate.mjs`,必须全绿(零依赖;CI 同款,Node 24)。
 5. 同步 [README.md](./README.md)/[README.zh-CN.md](./README.zh-CN.md) 的技能目录表。
 6. 用 [PR 模板](./.github/PULL_REQUEST_TEMPLATE.md) 开 PR 并关联 issue;CI 绿后进入审核。
@@ -154,11 +158,12 @@ skill 内容有任何改动(包括改一个字)都必须重算哈希并更新索
 以 `daily-note` 为例,在仓根照做:
 
 ```bash
-# 1) 建目录与主文件(front matter 两字段 + 四要素)
+# 1) 建目录与主文件(front matter 三字段 + 四要素)
 mkdir -p skills/daily-note
 cat > skills/daily-note/SKILL.md <<'EOF'
 ---
 name: daily-note
+category: productivity
 description: 把零散记录整理成结构化日报(事实优先,零臆造)
 ---
 
@@ -204,7 +209,7 @@ for (const rel of rels.sort()) {
 console.log(h.digest("hex"));
 ' skills/daily-note
 
-# 3) 在 skills.json 登记条目(name/version/description/path/sha256/author/tags)
+# 3) 在 skills.json 登记条目(name/version/description/path/sha256/category/author/tags)
 
 # 4) 校验全绿
 node tools/validate.mjs

@@ -1,5 +1,6 @@
 ---
 name: adr-writing
+category: knowledge
 description: ADR 模板:背景/选项/决策/影响/回滚 + 写入 cospi wiki 留痕
 ---
 

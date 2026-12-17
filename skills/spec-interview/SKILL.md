@@ -1,5 +1,6 @@
 ---
 name: spec-interview
+category: knowledge
 description: 结构化追问把模糊需求收敛成 DESIGN 规格:背景/方案/验收/非目标
 ---
 

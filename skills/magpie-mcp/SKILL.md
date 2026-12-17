@@ -1,5 +1,6 @@
 ---
 name: magpie-mcp
+category: devtools
 description: 用 magpie 接 MCP 的引导(cospi 不自建 MCP 商店)
 ---
 

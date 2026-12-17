@@ -1,5 +1,6 @@
 ---
 name: pr-description
+category: devtools
 description: 按 diff+验收生成 PR/MR 描述:变更摘要/验证命令/风险/回滚,与 git-mr 五段式对齐
 ---
 

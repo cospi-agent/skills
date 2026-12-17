@@ -1,5 +1,6 @@
 ---
 name: bug-repro
+category: devtools
 description: 缺陷最小复现:最短复现步骤/失败断言/回归测试建议
 ---
 

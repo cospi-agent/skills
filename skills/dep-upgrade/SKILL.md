@@ -1,5 +1,6 @@
 ---
 name: dep-upgrade
+category: devtools
 description: 依赖升级:风险评估/变更点/测试策略/分步计划
 ---
 

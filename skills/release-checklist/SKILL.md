@@ -1,5 +1,6 @@
 ---
 name: release-checklist
+category: devtools
 description: 发布前清单:类型/测试/密钥扫描/依赖审计/stage-builtin --check/变更日志/回滚方案
 ---
 

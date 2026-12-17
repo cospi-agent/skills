@@ -1,13 +1,14 @@
 {
   "name": "cospi skills",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "skills": [
     {
       "name": "adr-writing",
       "version": "1.0.0",
       "description": "ADR 模板:背景/选项/决策/影响/回滚 + 写入 cospi wiki 留痕",
       "path": "skills/adr-writing",
-      "sha256": "5ffcf1d705e5aee05c293ab2fe6c56a3298841c43240598df75a7ba522b1aa18",
+      "sha256": "f7e6533089f0e1660bc770120ed9e7170e83d9db2483daee3719d850f39703a2",
+      "category": "knowledge",
       "author": "cospi",
       "tags": [
         "writing",
@@ -19,7 +20,8 @@
       "version": "1.0.0",
       "description": "缺陷最小复现:最短复现步骤/失败断言/回归测试建议",
       "path": "skills/bug-repro",
-      "sha256": "1cd717263e97d4af541d303d97479b5f99f3595231e8b584f97ec1df61f48d2c",
+      "sha256": "bdd4dd492f572491485a4a09878e70021cfc7fdf24209a79a2e3679e7d1b9f75",
+      "category": "devtools",
       "author": "cospi",
       "tags": [
         "engineering",
@@ -31,7 +33,8 @@
       "version": "1.0.0",
       "description": "代码评审清单",
       "path": "skills/code-review",
-      "sha256": "00637527156194e38d38c7ca5e3e22ec8e0a4fcdfe95abd57968b82ef2b42bcf",
+      "sha256": "ed30f9053841dfe700a5fdb1fb2bd30ab286d694255c270db938532a61690d22",
+      "category": "devtools",
       "author": "cospi",
       "tags": [
         "engineering"
@@ -42,7 +45,8 @@
       "version": "1.0.0",
       "description": "晨报与晚间收口:待办+近期工单+归档摘要,零臆造",
       "path": "skills/daily-brief",
-      "sha256": "4baa5931a8529053f0c86c99f540ccb8d74a1de011f3adf2b18176cbe3993a01",
+      "sha256": "e7bd10a5a3ffe47de98720175d28cb68ba9e08ca5d108020ba21e0ac16dea282",
+      "category": "productivity",
       "author": "cospi",
       "tags": [
         "personal",
@@ -54,7 +58,8 @@
       "version": "1.0.0",
       "description": "依赖升级:风险评估/变更点/测试策略/分步计划",
       "path": "skills/dep-upgrade",
-      "sha256": "d110e39129f9b672f8fd9787a5031e26172491f573c96342b9a93fd9ee520d7a",
+      "sha256": "892fbd1c74fc65e8484827a56ea6e6a15043fa014b368eff96ae7e8a9d3648cd",
+      "category": "devtools",
       "author": "cospi",
       "tags": [
         "engineering",
@@ -66,7 +71,8 @@
       "version": "1.0.0",
       "description": "文档写作:一屏一结论、示例可跑",
       "path": "skills/doc-writing",
-      "sha256": "48f099287d5dab81a27781e0f31b6e922d141be7e876fe0bf1d1037d40eb70a9",
+      "sha256": "c9944db7873dd90424ef11ba62fb7dc59f536b268b3f366a9e850d907d52d11f",
+      "category": "knowledge",
       "author": "cospi",
       "tags": [
         "writing"
@@ -77,7 +83,8 @@
       "version": "1.0.0",
       "description": "把已验证脚本沉淀为 functions/ 固化函数:最小 allowHosts、超时/制品预算、密钥红线、deploy/invoke 验证",
       "path": "skills/fn-authoring",
-      "sha256": "6a1e891656fcca55a646fd2575e14468a1c0b029dc6fc116858cb31ac6571471",
+      "sha256": "aa8098ffa9509f43b76a3bd98d530cea5f781d992bf1ec764fda95c0b6ab2a59",
+      "category": "devtools",
       "author": "cospi",
       "tags": [
         "engineering",
@@ -89,7 +96,8 @@
       "version": "1.0.0",
       "description": "排障流程:cospi show 时间线/台账 → --triage 排障票 → 根因/影响/止血/永久修复",
       "path": "skills/incident-triage",
-      "sha256": "ed90f7c664f9dc4bcb919f50bfd5a6a6ba6a117a51fb9e3852f1d8494cf878ca",
+      "sha256": "d46410a73ee59348b9a5c8d6db3d7af264428fc11b5cc6866ea98588edf75f30",
+      "category": "devtools",
       "author": "cospi",
       "tags": [
         "process",
@@ -101,7 +109,8 @@
       "version": "1.0.0",
       "description": "用 magpie 接 MCP 的引导",
       "path": "skills/magpie-mcp",
-      "sha256": "c00ff8020b6a0fbec8b33f070cc05ebca9ad8b18b592f998c8f426fad3bdbd40",
+      "sha256": "86354ba54bfbc1ba7a709f1c42372a33ddaad670f15fb4e7c4f3b3c5d9d62cb0",
+      "category": "devtools",
       "author": "cospi",
       "tags": [
         "mcp",
@@ -113,7 +122,8 @@
       "version": "1.0.0",
       "description": "会议纪要:决议/待办/风险三段式",
       "path": "skills/meeting-notes",
-      "sha256": "58bdc7d192c592d48f742044b8d8f3a50372db952c8af494f48d19bf74ac3710",
+      "sha256": "b0d0f028d4955fab3062dd2c4ce6f875fe7c87f6781f9dfe3d86d1781a256daf",
+      "category": "productivity",
       "author": "cospi",
       "tags": [
         "writing"
@@ -124,7 +134,8 @@
       "version": "1.0.0",
       "description": "按 diff+验收生成 PR/MR 描述:变更摘要/验证命令/风险/回滚,与 git-mr 五段式对齐",
       "path": "skills/pr-description",
-      "sha256": "f42e0614aab66a2bddad732c677567d2d0929e3ab28bc438fab76e087610b365",
+      "sha256": "c350633146968d5815473aa841483d36829187014932e52f18470a0a966e52ea",
+      "category": "devtools",
       "author": "cospi",
       "tags": [
         "engineering",
@@ -136,7 +147,8 @@
       "version": "1.0.0",
       "description": "项目复盘:时间线→根因→改进项",
       "path": "skills/project-retro",
-      "sha256": "674a2eee09a93d391663b1a6641a16b744a85652e81a68c595c8387ebe6f8c40",
+      "sha256": "cbbecf44f174f78c333124ce6e64ff80fe75e80c54cfd331b1c148f7a081f530",
+      "category": "productivity",
       "author": "cospi",
       "tags": [
         "process"
@@ -147,7 +159,8 @@
       "version": "1.0.0",
       "description": "长文拆解:要点沉淀成可入笔记/wiki 的摘要卡",
       "path": "skills/reading-digest",
-      "sha256": "c1cb07724ded9fc297a0d9708ae76ab3b2c0a4f771bd2bd1fbbfbc8cf3543419",
+      "sha256": "d45a616c05e17b899fece35ba180ee4ccb411dd57d136ee0f39467ca4368a7ab",
+      "category": "knowledge",
       "author": "cospi",
       "tags": [
         "personal",
@@ -159,7 +172,8 @@
       "version": "1.0.0",
       "description": "发布前清单:类型/测试/密钥扫描/依赖审计/stage-builtin --check/变更日志/回滚方案",
       "path": "skills/release-checklist",
-      "sha256": "12916db5447a13f6bb7f9068e9c53cb9a0cc74d35a1e2de6002010e682908fe0",
+      "sha256": "7bf4b0f3eae3169a51f9a331a451f562d9a34fc007be447beeb695e58e22eea0",
+      "category": "devtools",
       "author": "cospi",
       "tags": [
         "process",
@@ -171,7 +185,8 @@
       "version": "1.0.0",
       "description": "结构化追问把模糊需求收敛成 DESIGN 规格:背景/方案/验收/非目标",
       "path": "skills/spec-interview",
-      "sha256": "631c12cc1416605de6deed761e809360587ea59f56f8a3b68cc6e368d751f127",
+      "sha256": "dc78c1976970e83bda21087168a025143b72e09cceeb4dd91380c9ae20f65623",
+      "category": "knowledge",
       "author": "cospi",
       "tags": [
         "personal",
@@ -183,7 +198,8 @@
       "version": "1.0.0",
       "description": "SQL 迁移评审:迁移安全/索引命中/锁表/回滚/幂等清单",
       "path": "skills/sql-review",
-      "sha256": "8fe4376d516f4cc23325fda3f36d51b1195a540f84a4487cf9559777b0adae19",
+      "sha256": "a0bf4ed10b267e93dc56660ae886ab9ad62fefb979296bc8901d86886f63504d",
+      "category": "devtools",
       "author": "cospi",
       "tags": [
         "engineering",
@@ -195,7 +211,8 @@
       "version": "1.0.0",
       "description": "把本周工单与台账整理成周报",
       "path": "skills/weekly-report",
-      "sha256": "65aeb97ff9d322120f82ef562f8117fbbfa1216839c90a04e70ece36b3ea171f",
+      "sha256": "c4867fc4017b72a7460e6497a8768a8661d749676bfae0dc2337bb2bc67d1b1b",
+      "category": "productivity",
       "author": "cospi",
       "tags": [
         "writing",
