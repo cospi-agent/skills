@@ -218,6 +218,32 @@
         "writing",
         "summary"
       ]
+    },
+    {
+      "name": "todo-capture",
+      "version": "1.0.0",
+      "description": "从聊天/IM 文本提取待办:带验收落票、回放查旧票、完成回销;不臆造不重记",
+      "path": "skills/todo-capture",
+      "sha256": "f566de3dde7a4345b1a3ca8a47b0b70f7e703532f61c2ca0d94585a9b029fee7",
+      "category": "productivity",
+      "author": "cospi",
+      "tags": [
+        "productivity",
+        "chat"
+      ]
+    },
+    {
+      "name": "chat-digest",
+      "version": "1.0.0",
+      "description": "整理 IM 消息串:降噪、点名要上升的待办与事实、出一屏摘要;时间与数字对不上就点名不补差",
+      "path": "skills/chat-digest",
+      "sha256": "e414d6c4bd585e25b0211a1d4482e9457ece986291a01cd0e48de0ed0a766dc5",
+      "category": "productivity",
+      "author": "cospi",
+      "tags": [
+        "productivity",
+        "chat"
+      ]
     }
   ]
 }
